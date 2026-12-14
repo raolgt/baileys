@@ -1,7 +1,7 @@
 {
   "name": "bailenv",
   "type": "module",
-  "version": "7.2.2",
+  "version": "7.2.2-bailenv.1",
   "description": "Full JavaScript implementation of WhatsApp Web API (Baileys) - Lightweight library to interact with WhatsApp",
   "keywords": [
     "whatsapp",
