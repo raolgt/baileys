@@ -92,6 +92,13 @@ export type InteractiveCarouselOptions = {
     /** WhatsApp renders only version 1. Defaults to 1. */
     messageVersion?: number;
 };
+/** A bloks / A2UI widget carried in `interactiveMessage.bloksWidget`. */
+export type BloksWidget = {
+    type: string;
+    data: string;
+    uuid: string;
+    fallback?: string;
+};
 /**
  * An `interactiveMessage`. Set exactly one of `nativeFlow` or `carousel`.
  *
@@ -117,6 +124,8 @@ export type InteractiveMessageOptions = {
     header?: InteractiveHeader;
     nativeFlow?: NativeFlowOptions;
     carousel?: InteractiveCarouselOptions;
+    /** Optional bloks / A2UI card rendered together with the native flow buttons. */
+    bloksWidget?: BloksWidget;
 };
 /**
  * Header of a `buttonsMessage` or `templateMessage`: a title or one media item.
