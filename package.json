@@ -23,8 +23,7 @@
   "scripts": {
     "preinstall": "node ./engine-requirements.js",
     "mcp": "node tools/mcp-server.js",
-    "proto": "node tools/proto-browser.js",
-    "check-upstream": "node tools/check-upstream.js"
+    "proto": "node tools/proto-browser.js"
   },
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",

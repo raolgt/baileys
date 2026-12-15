@@ -81,17 +81,3 @@ to force the command loop on piped input.
   run them inside the project.
 - The MCP server exits cleanly when its client closes the pipe.
 
-## check-upstream.js
-
-Checks whether a newer upstream Baileys release is published on npm and compares it with
-the local version in `package.json`.
-
-```bash
-npm run check-upstream              # version check
-npm run check-upstream -- --commits # also list commits since the local version
-npm run check-upstream -- --help
-```
-
-Exit codes: `0` up to date, `1` update available, `2` error. `--commits` uses the GitHub
-API (an optional `GITHUB_TOKEN` raises the rate limit) and highlights `feat`/`fix`
-commits. Read-only: it never writes to the repository.
