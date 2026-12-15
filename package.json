@@ -14,7 +14,6 @@
   "license": "MIT",
   "author": "raolenv",
   "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "files": [
     "lib/**/*",
     "WAProto/index.js",
