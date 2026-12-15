@@ -1,3 +1,5 @@
+![Baileys Env](Media/readme-banner-dark.png)
+
 # bailenv
 
 Fork of [Baileys](https://github.com/WhiskeySockets/Baileys) for the

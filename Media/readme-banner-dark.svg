@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="640" viewBox="0 0 2560 640">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#9a86ff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#9a86ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c9bcff"/>
+      <stop offset="55%" stop-color="#9a86ff"/>
+      <stop offset="100%" stop-color="#ece9ff"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#9a86ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="2560" height="640" fill="#0d0e13"/>
+  <rect width="2560" height="640" fill="url(#glow)"/>
+
+  <g stroke="url(#streak)" stroke-width="1">
+    <line x1="0" y1="140" x2="2560" y2="40"/>
+    <line x1="0" y1="360" x2="2560" y2="200"/>
+    <line x1="0" y1="560" x2="2560" y2="420"/>
+  </g>
+
+  <g font-family="Geist Mono" fill="#9a86ff" opacity="0.05">
+    <text x="140" y="470" font-size="420">{</text>
+    <text x="2300" y="470" font-size="420">}</text>
+    <text x="1040" y="120" font-size="42">0x9A86FF</text>
+    <text x="1180" y="580" font-size="34">bailenv · 7.2.2</text>
+  </g>
+
+  <g opacity="0.08" font-family="Geist Mono" fill="#ece9f3" font-size="26">
+    <text x="220" y="110">0x1F 0x2D 0x24</text>
+    <text x="2060" y="130">[ signal ]</text>
+    <text x="300" y="580">ws://localhost:19132</text>
+    <text x="2000" y="560">pmmp · raolenv</text>
+  </g>
+
+  <g filter="url(#blur)" opacity="0.5">
+    <ellipse cx="1280" cy="300" rx="420" ry="90" fill="#9a86ff" opacity="0.10"/>
+  </g>
+
+  <rect x="1220" y="238" width="120" height="1" fill="#9a86ff" opacity="0.7"/>
+
+  <text x="1280" y="368" text-anchor="middle" font-family="Geist" font-weight="500"
+        font-size="150" letter-spacing="-4" fill="url(#wordmark)">Baileys Env</text>
+
+  <text x="1280" y="432" text-anchor="middle" font-family="Geist Mono" font-weight="400"
+        font-size="30" letter-spacing="10" fill="#8b8f9c">BY RAOLMUKARROZI</text>
+
+  <rect x="1120" y="486" width="320" height="1" fill="#24262f"/>
+</svg>
