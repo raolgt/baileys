@@ -6,6 +6,7 @@ Full JavaScript implementation of the WhatsApp Web API (Baileys) - Lightweight l
 
 ## Docs
 
+- [Message options](docs/messages.md)
 - [AIRich - rich responses](docs/AIRich.md)
 - [Native flow buttons](docs/nativeflow.md)
 - [A2UI and bloksWidget](docs/a2ui.md)

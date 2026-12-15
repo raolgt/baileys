@@ -17,7 +17,7 @@ import { MB } from 'bailenv'
 | `MB.a2uiText(id, text, { variant })` | `Text` | `variant` defaults to `body`, e.g. `h1` |
 | `MB.a2uiImage(id, url, { variant, fit })` | `Image` | `variant` defaults to `header`, `fit` to `cover` |
 
-Exactly one component must have the id `root`.
+At least one component must have the id `root`.
 
 ```js
 const components = [
@@ -91,8 +91,9 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 
 ## Errors
 
-Builders throw `TypeError` for invalid input: missing `root`, an image without a url,
-an array passed to `a2uiCard`, or an empty surface.
+Builders throw `TypeError` for invalid input: a surface with no components or no `root`
+component, an image without a url, a container whose children is not an array, an array passed
+to `a2uiCard`, or bloks data that is not a JSON string or plain object.
 
 ## Notes
 

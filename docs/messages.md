@@ -1,0 +1,153 @@
+# Message options
+
+Everything you can send through `sock.sendMessage(jid, content, options)` in
+Baileys Env, plus the known gaps.
+
+## Text and links
+
+```js
+await sock.sendMessage(jid, { text: 'Hello *world*' })
+```
+
+`linkPreview` can be passed to control the preview, otherwise it is generated
+automatically when a URL is present.
+
+## Replies
+
+```js
+await sock.sendMessage(jid, { text: 'Reply' }, { quoted: m })
+```
+
+## Mentions
+
+```js
+await sock.sendMessage(jid, {
+  text: 'Hi @628123456789',
+  mentions: ['628123456789@s.whatsapp.net']
+})
+```
+
+In groups, `mentionAll: true` mentions every participant without listing JIDs.
+
+## Media
+
+```js
+await sock.sendMessage(jid, { image: { url: './banner.png' }, caption: 'Hi' })
+await sock.sendMessage(jid, { video: buffer, caption: 'Clip' })
+await sock.sendMessage(jid, { audio: buffer, mimetype: 'audio/mp4' })
+await sock.sendMessage(jid, { document: buffer, mimetype: 'application/pdf', fileName: 'a.pdf' })
+await sock.sendMessage(jid, { sticker: buffer })
+```
+
+Media input accepts a Buffer, a local path or `{ url }`.
+
+## View once
+
+```js
+await sock.sendMessage(jid, { image: buffer, caption: 'Secret', viewOnce: true })
+```
+
+## Edit a message
+
+```js
+await sock.sendMessage(jid, { text: 'Corrected text', edit: sent.key })
+```
+
+## Delete a message
+
+```js
+await sock.sendMessage(jid, { delete: sent.key })
+```
+
+## Albums
+
+An album parent carries the expected media counts:
+
+```js
+await sock.sendMessage(jid, { album: { expectedImageCount: 2, expectedVideoCount: 0 } })
+```
+
+## External ad reply
+
+Attaches an ad-style card with thumbnail to a text or media message.
+
+```js
+await sock.sendMessage(jid, {
+  text: 'Did you know?',
+  externalAdReply: {
+    title: 'PocketMine news',
+    body: 'One line of body text',
+    thumbnail: fs.readFileSync('./banner.png'),
+    largeThumbnail: true,
+    url: 'https://github.com/raolgt/baileys'
+  }
+})
+```
+
+| Field | Meaning |
+|---|---|
+| `title` | Card title (default `Baileys Env`) |
+| `body` | Card body text |
+| `thumbnail` | Image, **must be a Buffer** |
+| `largeThumbnail` | `true` renders a larger thumbnail |
+| `url` | Media/source URL |
+| `mediaType` | Image type, default `1` |
+
+## Payment messages
+
+### Payment invite
+
+```js
+await sock.sendMessage(jid, { paymentInviteServiceType: 3 })
+```
+
+### Order
+
+The thumbnail must be a Buffer:
+
+```js
+await sock.sendMessage(jid, {
+  orderText: 'My order',
+  thumbnail: fs.readFileSync('./banner.png'),
+  orderTitle: 'Baileys Env',
+  totalAmount1000: 1000,
+  currencyCode: 'IDR'
+})
+```
+
+### Request payment
+
+```js
+await sock.sendMessage(jid, {
+  text: 'Please pay',
+  requestPaymentFrom: '0@s.whatsapp.net'
+})
+```
+
+> [!NOTE]
+> Invoice messages are not wired in this fork.
+
+## Rich responses and interactive messages
+
+- Rich responses: [AIRich.md](AIRich.md)
+- Native flow buttons, bottom sheet and offers: [nativeflow.md](nativeflow.md)
+- A2UI cards: [a2ui.md](a2ui.md)
+
+## Not supported (yet)
+
+These options exist in some other Baileys forks but have no implementation here:
+
+| Option | Purpose |
+|---|---|
+| `ai: true` | AI icon on a message |
+| `ephemeral: true` | Ephemeral wrapper per message (disappearing is driven by chat settings) |
+| `isLottie` | Lottie sticker flag |
+| `viewOnceV2`, `viewOnceV2Extension` | Newer view-once variants |
+| `interactiveAsTemplate` | Send interactive content as a template message |
+| `secureMetaServiceLabel` | Secure Meta service label |
+| `raw` | Build the message object manually |
+
+## Cross-references
+
+- Custom presence before sending: [presence.md](presence.md)
+- HD images and media URLs: [media.md](media.md)

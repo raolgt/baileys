@@ -42,7 +42,7 @@ fixed order - the order you write the object in does not matter.
 | `items` | array | carousel content items |
 | `inlineImage` | string (URL) | inline image |
 | `imageText`, `alignment`, `tapLinkUrl` | | inline image options |
-| `inlineVideo` | string (URL) | GIF becomes a dynamic image; other videos become placeholder text |
+| `inlineVideo` | string (URL) | GIF (URL ending in `.gif`) becomes a dynamic image; other videos become placeholder text |
 | `latex` | array | LaTeX expressions |
 | `text` | string | LaTeX caption |
 | `links` | array | citation text with one inline entity per link |
@@ -77,8 +77,8 @@ await sock.sendMessage(jid, {
 
 ## `richResponse` array form
 
-If `richResponse` is an array, each item becomes one submessage exactly as written. This gives
-you full control over order and lets you mix text and media.
+If `richResponse` is an array, each item becomes one submessage, in the order you write them.
+This gives you full control over order and lets you mix text and media.
 
 ```js
 import { tokenizeCode } from 'bailenv'
@@ -101,7 +101,7 @@ Supported item shapes:
 | Code | `{ code: [{ codeContent, highlightType }], language }` | highlighted code block |
 | Content items | `{ items }` | carousel |
 | Inline image | `{ inlineImage, imageText?, alignment?, tapLinkUrl? }` | image |
-| Inline video | `{ inlineVideo }` | GIF as dynamic image, other videos as placeholder text |
+| Inline video | `{ inlineVideo }` | GIF (URL ending in `.gif`) as dynamic image, other videos as placeholder text |
 | LaTeX | `{ latex, text }` | LaTeX expressions |
 | Post | `{ posts }` | reel carousel |
 | Product | `{ products }` | placeholder text `PRODUCTS` |
@@ -187,7 +187,8 @@ Aliases accepted per post: `profileIconUrl` for `profile`, `thumbnailUrl` for `t
 
 ## Inline video
 
-The protocol only carries a video as dynamic metadata when it is a GIF:
+The protocol only carries a video as dynamic metadata when it is a GIF, detected from the URL
+ending in `.gif`:
 
 ```js
 await sock.sendMessage(jid, {
@@ -206,5 +207,5 @@ Non-GIF video URLs fall back to the placeholder text `INLINE_VIDEO`.
 - Rendering depends on the recipient's WhatsApp client version; always include meaningful
   text so the message still reads well when a client ignores the rich parts.
 - Rich messages are sent as forwarded bot messages. Verification metadata is omitted by
-  default (`verification: 'auto'`); passing `verification: 'placeholder'` adds generated
-  placeholder proofs, which clients may treat as unverified and mask.
+  default; passing `verification: 'placeholder'` adds generated placeholder proofs, which
+  clients may treat as unverified and mask.

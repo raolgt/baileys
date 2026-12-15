@@ -37,6 +37,10 @@ Use exactly one of `interactive.nativeFlow` or `interactive.carousel`.
 | `send_location` | optional `text` | Location request |
 | raw | `name`, `buttonParamsJson` (or `params`) | Passed through untouched |
 
+Required fields are validated while the message is built: `quick_reply` needs `text` and `id`,
+`cta_url` needs `text` and `url`, `cta_call` needs `text` and `phoneNumber`, `cta_copy` needs
+`text` and `code`. An unknown `type` throws. Raw buttons skip this validation.
+
 `single_select` section shape:
 
 ```js
@@ -61,7 +65,8 @@ library throws.
 
 WhatsApp Web only draws buttons that follow these rules:
 
-- every button in one message must be the same kind as the first one,
+- every button in one message must be the same kind as the first one (quick reply, or one of
+  the call-to-action kinds),
 - at most 10 quick reply buttons, or 3 buttons of the other kinds.
 
 The library logs a warning (through the socket logger) when a message breaks the rules;
@@ -69,8 +74,8 @@ the message is still sent, but some clients may render it as unsupported.
 
 ## Bottom sheet
 
-Set `optionText` (the main button label) and `optionTitle` (sheet title) and all buttons
-collapse into one button that opens a bottom sheet:
+Set `optionText` (the main button label) and, optionally, `optionTitle` (the sheet title,
+default `Select Options`) and all buttons collapse into one button that opens a bottom sheet:
 
 ```js
 nativeFlow: {
@@ -99,7 +104,9 @@ nativeFlow: {
 }
 ```
 
-This adds `limited_time_offer` to `messageParamsJson`.
+This adds `limited_time_offer` to `messageParamsJson`. `offerText` triggers it; `offerUrl`,
+`offerCode` and `offerExpiration` are added to the offer only when present (an `offerCode`
+without `offerText` does nothing).
 
 ## A2UI card
 
@@ -130,11 +137,13 @@ See [a2ui.md](a2ui.md) for all card components and the `MB.sendA2UI` helper.
 
 ## Media header
 
-`interactive.header` accepts exactly one of `image`, `video`, `document` or `location`
-(same media input as normal messages). Put the visible text in `body`.
+`interactive.header` accepts at most one of `image`, `video`, `document` or `location`
+(same media input as normal messages), plus optional `title` and `subtitle`. A document
+header also needs `mimetype` and can take `fileName`. Put the visible text in `body`.
 
 ## Notes
 
+- `nativeFlow.messageParamsJson` defaults to `'{}'` and `messageVersion` defaults to `1`.
 - Full rendering depends on the recipient's WhatsApp client; always send a meaningful
   `body` or widget `fallback`.
 - Button replies arrive as interactive responses, not plain text.

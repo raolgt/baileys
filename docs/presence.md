@@ -36,10 +36,11 @@ await handle.stop()
 | `wait` | `true` | `false` returns immediately with `{ stop }` |
 | `signal` | - | `AbortSignal` to cancel |
 
-## `sendPresenceUpdate(jid, type, options)`
+## `sendPresenceUpdate(type, jid, options)`
 
-The normal `sock.sendPresenceUpdate(type, jid)` keeps working. When you pass a third
-argument it is routed through the custom presence engine:
+The normal `sock.sendPresenceUpdate(type, jid)` keeps working. When you pass a third argument
+(and the type is not `available`/`unavailable`) it is routed through the custom presence
+engine:
 
 ```js
 await sock.sendPresenceUpdate('recording', jid, { duration: 3000 })
