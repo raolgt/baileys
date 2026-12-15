@@ -71,7 +71,53 @@ Media input accepts a Buffer, a local path or `{ url }`.
 
 ```js
 await sock.sendMessage(jid, { image: buffer, caption: 'Secret', viewOnce: true })
+await sock.sendMessage(jid, { image: buffer, caption: 'Secret', viewOnceV2: true })
+await sock.sendMessage(jid, { image: buffer, caption: 'Secret', viewOnceV2Extension: true })
 ```
+
+The three variants wrap the message as `viewOnceMessage`, `viewOnceMessageV2` or
+`viewOnceMessageV2Extension` and mark the inner media as view-once.
+
+## Ephemeral wrapper
+
+```js
+await sock.sendMessage(jid, { image: buffer, caption: 'Hi', ephemeral: true })
+```
+
+Wraps the message in `ephemeralMessage`. Chat-level disappearing messages are still
+controlled by the chat settings.
+
+## Lottie sticker
+
+```js
+await sock.sendMessage(jid, { sticker: buffer, isLottie: true })
+```
+
+Wraps the message in `lottieStickerMessage`.
+
+## Group status
+
+Send a status into a group by passing `groupStatus` as an option (the jid must be a group):
+
+```js
+await sock.sendMessage(groupJid, { image: buffer, caption: 'Group status' }, {
+  groupStatus: true
+})
+```
+
+## Status mentions
+
+When publishing a status (`status@broadcast`), mention users or groups with
+`statusMentions`:
+
+```js
+await sock.sendMessage('status@broadcast', { text: 'Hello' }, {
+  statusJidList: ['628123456789@s.whatsapp.net'],
+  statusMentions: ['628123456789@s.whatsapp.net', '123456789-123456@g.us']
+})
+```
+
+Mentions must be user or group JIDs and are limited by the server.
 
 ## Edit a message
 
@@ -288,10 +334,7 @@ These options exist in some other Baileys forks but have no implementation here:
 
 | Option | Purpose |
 |---|---|
-| `ai: true` | AI icon on a message |
-| `ephemeral: true` | Ephemeral wrapper per message (disappearing is driven by chat settings) |
-| `isLottie` | Lottie sticker flag |
-| `viewOnceV2`, `viewOnceV2Extension` | Newer view-once variants |
+| `ai: true` | AI icon on a message (no matching protobuf field found in WAProto) |
 | `raw` | Build the message object manually |
 
 ## Cross-references
