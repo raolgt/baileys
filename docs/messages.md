@@ -178,6 +178,38 @@ server; this fork does not send it.
 If you want a business profile to show bank details, that is done in the WhatsApp Business
 app settings, not through a message this library can send.
 
+## Interactive as template
+
+Wrap an interactive message into a template message:
+
+```js
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Pick one',
+    nativeFlow: { buttons: [{ type: 'quick_reply', text: 'Menu', id: '.menu' }] }
+  },
+  interactiveAsTemplate: true,
+  id: 'my-template'
+})
+```
+
+`id` becomes the `templateId` (a timestamp-based one is used otherwise). Without an
+`interactive` message this throws a Boom 400.
+
+## Secure Meta service label
+
+Shows the "This business uses a secure service from Meta to manage this chat" label:
+
+```js
+await sock.sendMessage(jid, {
+  text: 'Hello',
+  secureMetaServiceLabel: true
+})
+```
+
+It adds a `<biz>` node to the stanza (not a protobuf field). It is skipped for delete,
+edit and pin messages, newsletters, and messages that already carry a biz node.
+
 ## Rich responses and interactive messages
 
 - Rich responses: [AIRich.md](AIRich.md)
@@ -194,8 +226,6 @@ These options exist in some other Baileys forks but have no implementation here:
 | `ephemeral: true` | Ephemeral wrapper per message (disappearing is driven by chat settings) |
 | `isLottie` | Lottie sticker flag |
 | `viewOnceV2`, `viewOnceV2Extension` | Newer view-once variants |
-| `interactiveAsTemplate` | Send interactive content as a template message |
-| `secureMetaServiceLabel` | Secure Meta service label |
 | `raw` | Build the message object manually |
 
 ## Cross-references
