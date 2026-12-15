@@ -3,14 +3,40 @@
 Everything you can send through `sock.sendMessage(jid, content, options)` in
 Baileys Env, plus the known gaps.
 
-## Text and links
+## Text and link previews
 
 ```js
 await sock.sendMessage(jid, { text: 'Hello *world*' })
 ```
 
-`linkPreview` can be passed to control the preview, otherwise it is generated
-automatically when a URL is present.
+Pass `linkPreview` to control the preview, otherwise it is generated automatically when a
+URL is present:
+
+```js
+await sock.sendMessage(jid, {
+  text: 'https://example.com check this',
+  linkPreview: {
+    'matched-text': 'https://example.com',
+    title: 'Example',
+    description: 'Description',
+    previewType: 0,
+    jpegThumbnail: fs.readFileSync('./thumb.jpg'),
+    highQualityThumbnail: imageMessage,
+    linkPreviewMetadata: { linkMediaDuration: 0, socialMediaPostType: 1 }
+  },
+  favicon: fs.readFileSync('./favicon.png')
+})
+```
+
+| Field | Meaning |
+|---|---|
+| `matched-text` | URL the preview belongs to |
+| `title`, `description` | Preview text |
+| `previewType` | `0` image, `1` video playback |
+| `jpegThumbnail` | Small thumbnail Buffer |
+| `highQualityThumbnail` | Prepared `imageMessage` for the large thumbnail |
+| `linkPreviewMetadata` | Extra metadata: `linkMediaDuration`, `socialMediaPostType` (`0` NONE, `1` REEL, `2` LIVE_VIDEO, `3` LONG_VIDEO, `4` SINGLE_IMAGE, `5` CAROUSEL) |
+| `favicon` (top level) | Favicon image, uploaded with the socket uploader |
 
 ## Replies
 
@@ -107,6 +133,46 @@ await sock.sendMessage(jid, {
   getCallLink: async (kind, { startTime }) => 'some-call-token'
 })
 ```
+
+## Buttons
+
+Reply buttons are sent as a `buttonsMessage`. Top-level shorthand:
+
+```js
+await sock.sendMessage(jid, {
+  text: 'Pick one',
+  footer: 'Yuunoa',
+  buttons: [
+    { text: 'Sign up', id: '#SignUp' },
+    {
+      text: 'Select',
+      sections: [{
+        title: 'Section 1',
+        highlight_label: 'Popular',
+        rows: [{ title: 'Coupon', description: '', id: '#Coupon' }]
+      }]
+    }
+  ]
+})
+```
+
+Or with the full object:
+
+```js
+await sock.sendMessage(jid, {
+  replyButtons: {
+    body: 'Pick one',
+    footer: 'Yuunoa',
+    header: { title: 'Hello' },
+    buttons: [{ text: 'Sign up', id: '#SignUp' }]
+  }
+})
+```
+
+- `{ text, id }` becomes a `RESPONSE` button.
+- `{ text, sections }` becomes a `NATIVE_FLOW` `single_select` button; a select needs at
+  least one row.
+- `header` can carry one media item (image, video, document, location) or a title.
 
 ## External ad reply
 
