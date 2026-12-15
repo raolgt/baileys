@@ -67,6 +67,47 @@ An album parent carries the expected media counts:
 await sock.sendMessage(jid, { album: { expectedImageCount: 2, expectedVideoCount: 0 } })
 ```
 
+## Events
+
+`event` sends a WhatsApp calendar event (WAProto `EventMessage`). `startDate` must be a
+`Date`.
+
+```js
+await sock.sendMessage(jid, {
+  event: {
+    name: 'Launch party',
+    description: 'We ship it',
+    startDate: new Date('2026-12-20T10:00:00Z'),
+    endDate: new Date('2026-12-20T12:00:00Z'),
+    location: { name: 'Jakarta', degreesLatitude: -6.2, degreesLongitude: 106.8 },
+    extraGuestsAllowed: true,
+    isScheduleCall: false
+  }
+})
+```
+
+| Field | Meaning |
+|---|---|
+| `name`, `description` | Event text |
+| `startDate` | Required `Date` |
+| `endDate` | Optional `Date` |
+| `location` | Location message object |
+| `call` | `audio` or `video`; needs `getCallLink` option |
+| `isCancelled` | Marks a cancelled event |
+| `extraGuestsAllowed` | Allow guests to bring others |
+| `isScheduleCall` | Event is a scheduled call |
+| `messageSecret` | Optional 32-byte secret (random otherwise) |
+
+For a call event, pass a link resolver as send option:
+
+```js
+await sock.sendMessage(jid, {
+  event: { name: 'Voice room', startDate: new Date(), call: 'audio' }
+}, {
+  getCallLink: async (kind, { startTime }) => 'some-call-token'
+})
+```
+
 ## External ad reply
 
 Attaches an ad-style card with thumbnail to a text or media message.
@@ -126,6 +167,16 @@ await sock.sendMessage(jid, {
 
 > [!NOTE]
 > Invoice messages are not wired in this fork.
+
+### Payment details / bank account info
+
+WAProto has **no bank-account field**. The closest type is `PaymentDetailsMessage`
+(`payeeName`, `payerName`, `amount`, `transactionId`, `transactionTimestampMs`, `status`,
+`serviceType`), which WhatsApp Business uses for payment receipts. It is received from the
+server; this fork does not send it.
+
+If you want a business profile to show bank details, that is done in the WhatsApp Business
+app settings, not through a message this library can send.
 
 ## Rich responses and interactive messages
 
