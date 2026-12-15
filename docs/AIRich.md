@@ -42,10 +42,11 @@ fixed order - the order you write the object in does not matter.
 | `items` | array | carousel content items |
 | `inlineImage` | string (URL) | inline image |
 | `imageText`, `alignment`, `tapLinkUrl` | | inline image options |
+| `inlineVideo` | string (URL) | GIF becomes a dynamic image; other videos become placeholder text |
 | `latex` | array | LaTeX expressions |
 | `text` | string | LaTeX caption |
 | `links` | array | citation text with one inline entity per link |
-| `posts` | | placeholder text `POSTS` |
+| `posts` | object or array | reel carousel (`reelItem` content items) |
 | `products` | | placeholder text `PRODUCTS` |
 | `suggested` | | placeholder text `SUGGESTED_PROMPT` |
 | `table` | string[][] | table, first row is a heading unless `noHeading` |
@@ -80,6 +81,8 @@ If `richResponse` is an array, each item becomes one submessage exactly as writt
 you full control over order and lets you mix text and media.
 
 ```js
+import { tokenizeCode } from 'bailenv'
+
 await sock.sendMessage(jid, {
   richResponse: [
     { text: 'Hello from **Baileys Env**' },
@@ -98,9 +101,9 @@ Supported item shapes:
 | Code | `{ code: [{ codeContent, highlightType }], language }` | highlighted code block |
 | Content items | `{ items }` | carousel |
 | Inline image | `{ inlineImage, imageText?, alignment?, tapLinkUrl? }` | image |
-| Inline video | `{ inlineVideo }` | placeholder text `INLINE_VIDEO` |
+| Inline video | `{ inlineVideo }` | GIF as dynamic image, other videos as placeholder text |
 | LaTeX | `{ latex, text }` | LaTeX expressions |
-| Post | `{ posts }` | placeholder text `POSTS` |
+| Post | `{ posts }` | reel carousel |
 | Product | `{ products }` | placeholder text `PRODUCTS` |
 | Suggested reply | `{ suggested }` | placeholder text `SUGGESTED_PROMPT` |
 | Table | `{ table, title? }` | table |
@@ -159,10 +162,49 @@ await sock.sendMessage(jid, {
 
 The image URL must be reachable by the recipient.
 
+## Posts and reels
+
+`posts` is encoded as a carousel of reel items and can be one object or an array:
+
+```js
+await sock.sendMessage(jid, {
+  richResponse: {
+    contentText: 'Latest posts',
+    posts: [
+      {
+        title: 'First post',
+        profile: 'https://example.com/avatar.png',
+        thumbnail: 'https://example.com/thumb.jpg',
+        url: 'https://example.com/video.mp4'
+      }
+    ]
+  }
+})
+```
+
+Aliases accepted per post: `profileIconUrl` for `profile`, `thumbnailUrl` for `thumbnail`,
+`videoUrl` for `url`.
+
+## Inline video
+
+The protocol only carries a video as dynamic metadata when it is a GIF:
+
+```js
+await sock.sendMessage(jid, {
+  richResponse: [{ inlineVideo: 'https://example.com/animation.gif' }]
+})
+```
+
+Non-GIF video URLs fall back to the placeholder text `INLINE_VIDEO`.
+
 ## Limitations
 
-- `inlineVideo`, `posts`, `products` and `suggested` currently render as placeholder text.
+- `products` and `suggested` currently render as placeholder text; the protobuf has no
+  field for them.
+- Non-GIF `inlineVideo` renders as placeholder text.
 - Table cells must be strings.
 - Rendering depends on the recipient's WhatsApp client version; always include meaningful
   text so the message still reads well when a client ignores the rich parts.
-- Rich messages are sent as forwarded bot messages with generated verification metadata.
+- Rich messages are sent as forwarded bot messages. Verification metadata is omitted by
+  default (`verification: 'auto'`); passing `verification: 'placeholder'` adds generated
+  placeholder proofs, which clients may treat as unverified and mask.
