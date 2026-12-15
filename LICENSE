@@ -1,53 +1,50 @@
-LISENSI BAILENV
-Versi 1.0 — Bahasa Indonesia
+MIT License
 
-Hak Cipta (c) 2026 raolenv
-https://github.com/raolenv/baileys
+Copyright (c) 2026 raolgt (Baileys Env)
 
-Proyek ini merupakan konversi JavaScript dari WhiskeySockets/Baileys.
-Kode asli tetap menjadi milik para pemiliknya masing-masing.
-Proyek ini tidak berafiliasi, tidak didukung, dan tidak terkait
-dengan WhatsApp Inc. maupun Meta Platforms, Inc.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. HAK PENGGUNA
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-   Pemegang lisensi ini berhak, tanpa biaya, untuk:
-   a. menggunakan perangkat lunak ini untuk keperluan pribadi,
-      edukasi, penelitian, maupun komersial internal;
-   b. mempelajari, memodifikasi, dan membuat karya turunan;
-   c. menyalin dan mendistribusikan ulang perangkat lunak ini
-      beserta karya turunannya, selama seluruh ketentuan
-      lisensi ini tetap dipenuhi.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-2. LARANGAN
+================================================================================
 
-   a. DILARANG memperjualbelikan perangkat lunak ini, baik secara
-      utuh maupun sebagian, dalam bentuk apa pun (kode sumber,
-      paket npm, bundel aplikasi, maupun layanan berbayar yang
-      pada intinya menjual ulang perangkat lunak ini).
-   b. DILARANG menghapus atau mengubah pemberitahuan hak cipta
-      dan atribusi kepada raolenv serta WhiskeySockets/Baileys.
-   c. DILARANG menggunakan perangkat lunak ini untuk spam,
-      penipuan, penyadapan, stalkerware, atau kegiatan lain yang
-      melanggar hukum dan Ketentuan Layanan WhatsApp.
+TERJEMAHAN BAHASA INDONESIA
 
-3. KETENTUAN DISTRIBUSI ULANG
+Catatan: ini hanya terjemahan untuk kemudahan membaca. Teks berbahasa Inggris
+di atas adalah versi resmi yang berlaku jika ada perbedaan penafsiran.
 
-   Setiap salinan atau distribusi ulang, dalam bentuk apa pun,
-   WAJIB menyertakan:
-   a. salinan penuh lisensi ini; dan
-   b. pemberitahuan hak cipta di atas.
+Lisensi MIT
 
-4. TANPA JAMINAN
+Hak Cipta (c) 2026 raolgt (Baileys Env)
 
-   PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA
-   JAMINAN APA PUN, BAIK TERSURAT MAUPUN TERSIRAT, TERMASUK
-   NAMUN TIDAK TERBATAS PADA JAMINAN DAPAT DIPERDAGANGKAN,
-   KESESUAIAN UNTUK TUJUAN TERTENTU, DAN TIDAK ADANYA
-   PELANGGARAN. DALAM KEADAAN APA PUN PEMEGANG HAK CIPTA
-   TIDAK BERTANGGUNG JAWAB ATAS KLAIM, KERUGIAN, ATAU TANGGUNG
-   JAWAB LAINNYA, BAIK DALAM TINDAKAN KONTRAK, KESALAHAN,
-   MAUPUN LAINNYA, YANG TIMBUL DARI ATAU SEHUBUNGAN DENGAN
-   PERANGKAT LUNAK INI ATAU PENGGUNAANNYA.
+Dengan ini diberikan izin, secara gratis, kepada siapa pun yang memperoleh
+salinan perangkat lunak ini dan file dokumentasinya ("Perangkat Lunak"), untuk
+memperlakukan Perangkat Lunak tanpa batasan, termasuk tanpa batasan hak untuk
+menggunakan, menyalin, memodifikasi, menggabungkan, menerbitkan,
+mendistribusikan, mensublisensikan, dan/atau menjual salinan Perangkat Lunak,
+serta mengizinkan pihak yang menerima Perangkat Lunak untuk melakukannya,
+dengan syarat pemberitahuan hak cipta di atas dan pemberitahuan izin ini
+disertakan dalam semua salinan atau bagian penting dari Perangkat Lunak.
 
-   Gunakan atas risiko dan tanggung jawab Anda sendiri.
+PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA JAMINAN APA PUN,
+TERSURAT MAUPUN TERSIRAT, TERMASUK NAMUN TIDAK TERBATAS PADA JAMINAN DAPAT
+DIPERDAGANGKAN, KESESUAIAN UNTUK TUJUAN TERTENTU, DAN TIDAK ADANYA
+PELANGGARAN HAK. DALAM KEADAAN APA PUN PEMILIK HAK CIPTA ATAU PEMEGANG HAK
+CIPTA TIDAK BERTANGGUNG JAWAB ATAS KLAIM, KERUGIAN, ATAU KEWAJIBAN LAIN,
+BAIK DALAM RANGKA PERJANJIAN, PERBUATAN MELAWAN HUKUM, MAUPUN LAINNYA, YANG
+TIMBUL DARI, DARI, ATAU BERKAITAN DENGAN PERANGKAT LUNAK INI ATAU PENGGUNAAN
+ATAU TRANSAKSI LAIN DALAM PERANGKAT LUNAK INI.
